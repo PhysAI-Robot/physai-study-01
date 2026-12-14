@@ -285,6 +285,8 @@ Further detail on the released files and runs, to read next to the paper.
 - The Newton score of the visual servo is on 100 seeds (1000-1099), in `results/visual_servo/newton.json` on Hugging Face.
 - `measurements/` on Hugging Face lists the measurements behind numbers of the paper that are not success counts;
   its `INDEX.tsv` says which numbers each file holds.
+- The Hugging Face repository also holds, under `extra/`, the weights of two ACT runs of the paper's table of chunk,
+  steps and demonstrations.
 
 ## License
 
