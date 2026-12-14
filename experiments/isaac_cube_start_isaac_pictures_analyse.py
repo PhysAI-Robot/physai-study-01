@@ -33,12 +33,12 @@ def mcnemar(b, c):
 
 MODELS = {  # name: (MuJoCo file, Isaac own, MI cell dir, MI-start dir)
     "nominal_seed1": (
-        "experiments/e5/seed1_mujoco.json",
+        "experiments/nominal_seeds/seed1_mujoco.json",
         "isaac_nominal/act_nominal_seed1",
         "mi_cell/act_nominal_seed1",
     ),
     "nominal_seed2": (
-        "experiments/e5/seed2_mujoco.json",
+        "experiments/nominal_seeds/seed2_mujoco.json",
         "isaac_nominal/act_nominal_seed2",
         "mi_cell/act_nominal_seed2",
     ),

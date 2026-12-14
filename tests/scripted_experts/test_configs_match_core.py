@@ -74,3 +74,18 @@ def test_the_viperx_expert_uses_the_cores_heights():
     assert cfg.lift_height == VIPERX300S_GRASP.carry
     assert cfg.gripper_open == VIPERX300S_GRASP.grip_open
     assert cfg.gripper_grip == VIPERX300S_GRASP.grip_hold
+
+
+@pytest.mark.parametrize("repeat", [4, 5, 7, 9])
+def test_the_tile_repeat_manifests_only_change_the_floor_tiles(repeat):
+    frozen = _load("research/configs/so101_randomized_pick_place.yaml")
+    tiles = _load(f"research/configs/so101_randomized_pick_place_tiles{repeat}.yaml")
+    randomization = tiles.pop("simulation")["domain_randomization"]
+    assert tiles == frozen
+    assert randomization == {
+        "enabled": True,
+        "friction_scale": [1.0, 1.0],
+        "mass_scale": [1.0, 1.0],
+        "lighting_scale": [1.0, 1.0],
+        "floor_tile_repeat": [repeat, repeat + 0.000001],
+    }

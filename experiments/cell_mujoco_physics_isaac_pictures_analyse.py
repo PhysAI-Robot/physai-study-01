@@ -32,11 +32,11 @@ def mcnemar(b, c):  # exact, two-sided
 
 MODELS = {  # name: (MuJoCo per-seed file, Isaac Sim own run)
     "act_nominal_seed1": (
-        "experiments/e5/seed1_mujoco.json",
+        "experiments/nominal_seeds/seed1_mujoco.json",
         "isaac_nominal/act_nominal_seed1",
     ),
     "act_nominal_seed2": (
-        "experiments/e5/seed2_mujoco.json",
+        "experiments/nominal_seeds/seed2_mujoco.json",
         "isaac_nominal/act_nominal_seed2",
     ),
 }

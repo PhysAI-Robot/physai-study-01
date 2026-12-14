@@ -25,7 +25,7 @@ sh = lambda d: sorted(glob.glob(os.path.join(d, "s*", "shard-*.json")))
 GROUPS = {}
 GROUPS["ACT SO-101 nominal (2)"] = [
     (
-        f"{STUDY}/experiments/e5/seed{k}_mujoco.json",
+        f"{STUDY}/experiments/nominal_seeds/seed{k}_mujoco.json",
         f"{STUDY}/isaac_nominal/act_nominal_seed{k}",
         f"{STUDY}/mi_cell/act_nominal_seed{k}",
         f"{STUDY}/im_cell/act_nominal_seed{k}",

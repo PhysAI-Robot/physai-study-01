@@ -54,12 +54,12 @@ ROWS = [  # label, mujoco files, isaac files
     ),
     (
         "final ACT seed 1",
-        [f"{STUDY}/experiments/e5/seed1_mujoco.json"],
+        [f"{STUDY}/experiments/nominal_seeds/seed1_mujoco.json"],
         g(f"{STUDY}/isaac_nominal/act_nominal_seed1/s*/shard-*.json"),
     ),
     (
         "final ACT seed 2",
-        [f"{STUDY}/experiments/e5/seed2_mujoco.json"],
+        [f"{STUDY}/experiments/nominal_seeds/seed2_mujoco.json"],
         g(f"{STUDY}/isaac_nominal/act_nominal_seed2/s*/shard-*.json"),
     ),
     (
@@ -111,12 +111,12 @@ ROWS = [  # label, mujoco files, isaac files
     ),
     (
         "randomized look seed 0",
-        [f"{STUDY}/experiments/e3/mujoco_1000-1299.json"],
+        [f"{STUDY}/experiments/randomized_look_seed0/mujoco_1000-1299.json"],
         g(f"{STUDY}/isaac_randomized_look/randlook_seed0/s*/shard-*.json"),
     ),
     (
         "randomized look seed 1",
-        [f"{STUDY}/experiments/e3s1/mujoco.json"],
+        [f"{STUDY}/experiments/randomized_look_seed1/mujoco.json"],
         g(f"{STUDY}/isaac_randomized_look/randlook_seed1/s*/shard-*.json"),
     ),
     (

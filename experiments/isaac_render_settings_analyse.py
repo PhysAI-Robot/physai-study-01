@@ -7,7 +7,10 @@ from math import comb
 STUDY = os.path.join(
     os.path.dirname(os.path.abspath(__file__)), "..", "..", "outputs", "study01"
 )
-MUJOCO = {1: "experiments/e5/seed1_mujoco.json", 2: "experiments/e5/seed2_mujoco.json"}
+MUJOCO = {
+    1: "experiments/nominal_seeds/seed1_mujoco.json",
+    2: "experiments/nominal_seeds/seed2_mujoco.json",
+}
 SETTINGS = "floor_raw cumulative hard_shadows gi_off ao_off reflections_off spot_light sky_dome".split()
 
 

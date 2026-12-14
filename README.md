@@ -99,6 +99,11 @@ Newton as the renderer, a one-colour or shifted floor, and clutter:
 uv run python scripts/eval_policy.py --manifest $M --render newton --policy lerobot --checkpoint outputs/act_nominal --seed 1000 --episodes 300
 uv run python scripts/eval_policy.py --manifest research/configs/so101_randomized_pick_place_plainfloor.yaml --policy lerobot --checkpoint outputs/act_nominal --seed 1000 --episodes 100
 uv run python scripts/sweep_difficulty.py --policy lerobot --checkpoint outputs/act_nominal --manifest $M --seed 1000 --episodes 100
+# only one of the two cameras moved (--shift front or wrist; both and none are the reference runs)
+uv run python research/scripts/shift_one_camera.py --shift wrist --manifest $M --policy visual_servo --seed 1000 --episodes 100 \
+  --nominal-physics --camera-jitter 0.02 --camera-shift-unknown
+# the checker repeated 4, 5, 7 or 9 times (configs/so101_randomized_pick_place_tiles<N>.yaml; MuJoCo)
+uv run python scripts/eval_policy.py --manifest research/configs/so101_randomized_pick_place_tiles4.yaml --policy lerobot --checkpoint outputs/act_nominal --seed 900 --episodes 100
 ```
 
 SmolVLA (`uv sync --extra smolvla`; fine-tunes `lerobot/smolvla_base` with the vision-language model frozen and plays
@@ -195,6 +200,50 @@ distance to the target). `results/` on Hugging Face holds the success of every s
 are recomputed (`results/INDEX.tsv` lists the files; `hub_counts.py` does the pairing). The training of the runs that only repeat a recipe (more seeds of ACT and
 Diffusion Policy, the ViperX models) is the commands of "Reproduce" above.
 
+Some analyses also read runs that no queue writes. These commands write them, from the framework root, with the checkpoints on Hugging Face:
+
+```bash
+M=research/configs/so101_randomized_pick_place.yaml; V=research/configs/viperx300s_single_cube_randomized_place.yaml
+S=outputs/study01; HF=hf:rizgiak/physai-study-01-checkpoints
+
+# MuJoCo, seeds 1000-1299:  mj <file under outputs/study01> <checkpoint folder> [more eval_policy.py arguments]
+mj() { o=$1; ck=$2; shift 2; uv run python scripts/eval_policy.py --manifest $M --policy lerobot --checkpoint $HF/$ck --seed 1000 --episodes 300 --json $S/$o "$@"; }
+mj evals/act_100_mujoco_1000-1299.json                        act_chunk30_100demos_unseeded
+mj evals/act_100_c100_60k_mujoco_1000-1299.json               act_chunk100_100demos_unseeded
+mj evals/act_200_c100_60k_mujoco_1000-1299.json               act_nominal_unseeded
+mj experiments/nominal_seeds/seed1_mujoco.json                act_nominal_seed1
+mj experiments/nominal_seeds/seed2_mujoco.json                act_nominal_seed2
+mj evals/act_200_seed3_mujoco.json                            act_nominal_seed3
+mj evals/act_isaac_100_mujoco_1000-1299.json                  act_isaac_only_100_unseeded
+mj evals/act_isaac_200_mujoco_1000-1299.json                  act_isaac_only_200_unseeded
+mj evals/act_isaac_200_seed1-eval/mujoco.json                 act_isaac_only_200_seed1
+mj evals/act_isaac_400_mujoco_1000-1299.json                  act_isaac_only_400_unseeded
+mj evals/act_mixed_400_mujoco_1000-1299.json                  act_both_renderers_unseeded
+mj evals/act_mixed_400_seed1-eval/mujoco.json                 act_both_renderers_seed1
+mj experiments/randomized_look_seed0/mujoco_1000-1299.json    act_randomized_look_seed0
+mj experiments/randomized_look_seed1/mujoco.json              act_randomized_look_seed1
+mj evals/act_visual_dr_seed2_mujoco.json                      act_randomized_look_seed2
+mj mi_cell/randlook_seed0_mujoco_1000-1099.json               act_randomized_look_seed0 --episodes 100
+for n in 50 25; do mj evals/final_n${n}_mujoco.json act_nominal_unseeded --episodes 100 --policy-arg n_action_steps=$n; done
+uv run python scripts/eval_policy.py --manifest $M --policy visual_servo --seed 1000 --episodes 300 --json $S/evals/visual_servo_mujoco_1000-1299.json
+for k in 1 2; do uv run python scripts/eval_policy.py --manifest $V --policy lerobot --checkpoint $HF/viperx_act_nominal_seed$k \
+  --seed 1000 --episodes 300 --json $S/viperx/nominal_seed${k}_mujoco.json; done
+
+# Isaac Sim, shards of 10 seeds:  isaac <folder under outputs/study01> <checkpoint folder> <last first-seed> <manifest>
+isaac() { for s in $(seq 1000 10 $3); do OMNI_KIT_ACCEPT_EULA=YES uv run python scripts/eval_policy_sharded.py --out $S/$1/s$s --seed $s \
+  --episodes 10 --shard-size 10 -- --manifest $4 --sim isaac --policy lerobot --checkpoint $HF/$2; done; }
+for n in unseeded seed1 seed2 seed3; do isaac isaac_nominal/act_nominal_$n act_nominal_$n 1090 $M; done
+for k in 4 5; do isaac isaac_nominal/nominal200_seed$k act_nominal_seed$k 1090 $M; done
+for k in 0 1 2; do isaac isaac_randomized_look/randlook_seed$k act_randomized_look_seed$k 1090 $M; done
+for k in 1 2 3; do isaac isaac_randomized_look/nominal400_seed$k act_nominal400_seed$k 1090 $M; done
+for k in 1 2; do isaac isaac_viperx/nominal_seed$k viperx_act_nominal_seed$k 1290 $V; done
+```
+
+The ViperX queues (`viperx_cells.sh`, `isaac_cube_start_mujoco_cell.sh`) take their two checkpoints from `outputs/study01/viperx/`:
+`uv run python scripts/fetch_checkpoints.py $HF/viperx_act_nominal_seed1`, then copy the folder under `checkpoints/` to
+`outputs/study01/viperx/act_nominal_seed1` (and the same for seed 2). For a paired row alone, no run is needed: `hub_counts.py`
+computes it from the per-seed files on Hugging Face.
+
 Isaac Sim exits without writing its file when it hits the start-up render glitch, so the queues test for the file and repeat;
 `eval_policy_sharded.py` repeats such a shard.
 
@@ -234,6 +283,8 @@ Further detail on the released files and runs, to read next to the paper.
   (the renderer before the fix) than without them, of 300 seeds: `act_isaac_only_200_seed1` (105 and 112) and
   `diffusion_policy_randomized_look_seed0` (18 and 32).
 - The Newton score of the visual servo is on 100 seeds (1000-1099), in `results/visual_servo/newton.json` on Hugging Face.
+- `measurements/` on Hugging Face lists the measurements behind numbers of the paper that are not success counts;
+  its `INDEX.tsv` says which numbers each file holds.
 
 ## License
 

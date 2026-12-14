@@ -38,13 +38,13 @@ def mcnemar(b, c):  # exact, two-sided
 MODELS = {
     "so101_nominal_seed1": (
         "so101",
-        "experiments/e5/seed1_mujoco.json",
+        "experiments/nominal_seeds/seed1_mujoco.json",
         "isaac_nominal/act_nominal_seed1",
         1100,
     ),
     "so101_nominal_seed2": (
         "so101",
-        "experiments/e5/seed2_mujoco.json",
+        "experiments/nominal_seeds/seed2_mujoco.json",
         "isaac_nominal/act_nominal_seed2",
         1100,
     ),
