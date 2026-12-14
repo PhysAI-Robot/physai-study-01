@@ -53,21 +53,21 @@
   "checkpoint": "hf:rizgiak/physai-study-01-checkpoints/act_both_renderers_unseeded",
   "robot": "so101",
   "randomized_look": 0,
-  "isaac100": 94
+  "isaac100": 97
  },
  {
   "name": "act_both_renderers_seed1",
   "checkpoint": "hf:rizgiak/physai-study-01-checkpoints/act_both_renderers_seed1",
   "robot": "so101",
   "randomized_look": 0,
-  "isaac100": 91
+  "isaac100": 95
  },
  {
   "name": "act_isaac_only_100_unseeded",
   "checkpoint": "hf:rizgiak/physai-study-01-checkpoints/act_isaac_only_100_unseeded",
   "robot": "so101",
   "randomized_look": 0,
-  "isaac100": 85
+  "isaac100": 82
  },
  {
   "name": "act_isaac_only_200_unseeded",
@@ -81,28 +81,28 @@
   "checkpoint": "hf:rizgiak/physai-study-01-checkpoints/act_isaac_only_200_seed1",
   "robot": "so101",
   "randomized_look": 0,
-  "isaac100": 90
+  "isaac100": 88
  },
  {
   "name": "act_isaac_only_400_unseeded",
   "checkpoint": "hf:rizgiak/physai-study-01-checkpoints/act_isaac_only_400_unseeded",
   "robot": "so101",
   "randomized_look": 0,
-  "isaac100": 97
+  "isaac100": 98
  },
  {
   "name": "act_chunk30_100demos_unseeded",
   "checkpoint": "hf:rizgiak/physai-study-01-checkpoints/act_chunk30_100demos_unseeded",
   "robot": "so101",
   "randomized_look": 0,
-  "isaac100": 26
+  "isaac100": 23
  },
  {
   "name": "act_chunk100_100demos_unseeded",
   "checkpoint": "hf:rizgiak/physai-study-01-checkpoints/act_chunk100_100demos_unseeded",
   "robot": "so101",
   "randomized_look": 0,
-  "isaac100": 55
+  "isaac100": 51
  },
  {
   "name": "act_nominal400_seed1",

@@ -155,8 +155,12 @@ uv run python research/imitation_learning/train_act.py --dataset data/viperx_nom
 uv run python scripts/eval_policy.py --manifest $V --policy lerobot --checkpoint outputs/viperx_act_nominal_seed1 --episodes 300 --seed 1000 --json outputs/viperx_act_nominal_seed1_mujoco.json
 ```
 
-The same cells apply (`--sim isaac --render mujoco` and so on). `viperx300s_visibility.py` counts the cube's and the
-target's pixels in the ViperX cameras.
+The same cells apply (`--sim isaac --render mujoco` and so on). `camera_visibility.py` counts the cube's and the
+target's pixels in the cameras of either robot (`--robot so101` or `--robot viperx300s`), on the whole frame and on the centred square the policies see.
+
+Each robot's sampling region comes from a reach map. `uv run python scripts/workspace_map.py --manifest $M` (SO-101) or `--manifest $V` (ViperX)
+prints the table cells where the grasp, the hover above it and the carry lift are all reachable by inverse kinematics (no collision test),
+then the distance from the base and the y extent of those cells, which the manifest's `spawn_radius_range` and `|y|` bounds are taken from.
 
 `experiments/` holds the queues and analyses behind the paper's tables, named by what they do. Run them from the framework root
 (`bash research/experiments/smolvla_ladder.sh`, `python research/experiments/smolvla_ladder_analyse.py`): they find each other in
@@ -180,7 +184,7 @@ reads them and prints the numbers of the table.
 | tuning table, "SmolVLA with more steps" | `tuning_search.sh`, `smolvla_longer_runs_scores.sh`, `smolvla_longer_runs_analyse.py`, `act_learning_rate_run.sh` | the later tuning search, the four longer SmolVLA checkpoints on the test seeds, the last ACT learning-rate run |
 | paired table, failure counts, y bands, replay controls, actions per chunk | `isaac_scores_controls_a.sh`, `isaac_scores_controls_b.sh`, `paired_renderer_gap.py`, `failure_and_replay_numbers.py` | the Isaac Sim scores of the control runs, then the paired McNemar table and the failure numbers |
 | probes and reads tables, probes figure, measured picture differences, gripper reading | `probe_first_frames.sh`, `camera_dump.sh`, `image_statistics.py`, `gripper_trace.py`, `gripper_trace_retry.sh` | the first-frame swap, the encoder shift, the read probe, the image statistics and the gripper trace |
-| rendering-settings table | `isaac_render_settings.sh`, `isaac_render_variant.py`, `isaac_render_settings_analyse.py` | the eight Isaac Sim settings moved toward MuJoCo's, one at a time and together |
+| rendering-settings table | `isaac_render_settings.sh`, `isaac_render_variant.py`, `isaac_render_settings_analyse.py` | the seven Isaac Sim settings moved toward MuJoCo's, one at a time and together |
 | looks tables: outside the ranges, black-and-white tiles, ViperX held-out look | `bw_look_runs.sh`, `newton_looks.sh`, `newton_look.py`, `viperx_heldout_look.sh`, `viperx_heldout_look_analyse.py` | the black-and-white-tile runs, the looks no run was trained on, the same on the second robot |
 | pads table, Newton before and after the fix, the one-grey-level control | `newton_after_fix_scores.sh`, `newton_before_fix_scores.sh`, `newton_pad_test.sh` (seeds: `newton_pad_test_seeds.json`), `newton_renderer_variant.py`, `newton_camera_variant.py`, `newton_noise_variant.py`, `pad_visible_run.sh` | the models on both Newton renderers, the failed seeds with the contact pads hidden, one camera at a time, the model trained with the pads drawn |
 | left/right failures and the light direction | `left_right_isaac_scores.sh`, `left_right_failures.py`, `newton_light_mirrored.sh`, `newton_light_variant.py` | Isaac Sim seeds 1100-1299 of the nine nominal runs, the failure rate by side, Newton with the key light mirrored |

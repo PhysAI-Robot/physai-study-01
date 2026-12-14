@@ -4,8 +4,11 @@
     python research/scripts/with_pad_visible.py scripts/eval_policy.py --manifest ... --checkpoint ...
 
 The pads (`pad_static`, `pad_moving`) are collision-only boxes of MuJoCo group 3, which MuJoCo does not draw, so no image of
-the study shows them. Here they are moved to group 2 and drawn opaque, as Newton drew them before the renderer fix
-(`src/physai/sim/newton/render.py`). Only the picture changes; physics are the same.
+the study shows them. Here they are moved to group 2, so they are drawn, in the model's own colour and partly transparent
+(alpha 0.6). Newton, before its renderer fix (`src/physai/sim/newton/render.py`), drew them opaque, so the two looks differ.
+Only the picture changes; physics are the same.
+
+`reset()` restores the model's `geom_rgba` (not `geom_group`), so another colour or alpha set here would not survive it.
 """
 
 from __future__ import annotations
@@ -19,7 +22,7 @@ import mujoco
 import physai.runtime
 
 PADS = ("pad_static", "pad_moving")
-PAD_RGBA = (0.95, 0.6, 0.1, 1.0)
+PAD_RGBA = (0.95, 0.6, 0.1, 0.6)  # the model's own value
 
 
 def show_pads(model: mujoco.MjModel) -> int:
