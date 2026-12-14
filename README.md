@@ -127,7 +127,7 @@ done
 the order it asks the questions:
 
 1. Is the physics executing the actions? Replay the demonstrations' actions on the other engine without images:
-   `eval_policy.py --manifest $M --sim isaac --policy replay --dataset data/mujoco_nominal_200_seeds0-199 --seed 0 --episodes 100 --json outputs/replay_isaac.json`.
+   `eval_policy.py --manifest $M --sim isaac --policy replay --dataset data/mujoco_nominal_200_seeds0-199 --seed 0 --episodes 100 --replay-hold-steps 30 --json outputs/replay_isaac.json`.
 2. How much is visual? The cells above: the loss with the other engine's pictures on your physics, with the other
    engine's physics on your pictures, and with both.
 3. Do two renderers draw the same scene? `scripts/render_parity.py` (poses, dump, compare; its docstring has the
@@ -218,6 +218,22 @@ Probes of what the policy reads: `imitation_learning/image_edits.py` (`--policy-
   about 3.6 h, SmolVLA 20k steps about 6.2 h (peak 4.6 GB; 40k steps about 12.5 h), a 300-episode MuJoCo evaluation 20 min (ACT) to 2 h (Diffusion Policy).
 - MuJoCo evaluations of ACT repeat step for step on the same versions; Diffusion Policy evaluations and every Isaac
   Sim run reproduce only within sampling noise.
+
+## Notes on the paper
+
+Further detail on the released files and runs, to read next to the paper.
+
+- Scores of one recipe on Isaac Sim differ by up to 29 points between runs: 22 for the six ACT runs with 200
+  demonstrations, 28 for the Diffusion Policy, 29 for the three ACT runs with 400 demonstrations.
+- Beyond the per-seed files the paper lists, `results/` on Hugging Face also holds them for the scripted expert, the
+  visual servo, the replay controls, the sweeps, the floor variants, the rendering settings, the first-frame swap and
+  the validation runs.
+- The paper cites Hub commit `9d9ff23`; the weights are the same in later commits. For the per-seed files use `5b9ae21`
+  or later, which holds the runs of the paper's tables for `diffusion_policy_nominal_seed0` on MuJoCo and Newton.
+- In addition to the rows of the paper's table of the pads, two runs score lower on Newton with the contact pads shown
+  (the renderer before the fix) than without them, of 300 seeds: `act_isaac_only_200_seed1` (105 and 112) and
+  `diffusion_policy_randomized_look_seed0` (18 and 32).
+- The Newton score of the visual servo is on 100 seeds (1000-1099), in `results/visual_servo/newton.json` on Hugging Face.
 
 ## License
 
