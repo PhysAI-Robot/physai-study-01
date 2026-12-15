@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the preprint below."
+title: "physai-study-01: code to reproduce How Much of a Simulator Gap Is Visual?"
+type: software
+authors:
+  - given-names: "Aulia Khilmi"
+    family-names: "Rizgi"
+    orcid: "https://orcid.org/0000-0002-0442-7058"
+repository-code: "https://github.com/PhysAI-Robot/physai-study-01"
+license: Apache-2.0
+preferred-citation:
+  type: article
+  title: "How Much of a Simulator Gap Is Visual? A Physics-by-Renderer Factorial for Learned Pick-and-Place Policies"
+  authors:
+    - given-names: "Aulia Khilmi"
+      family-names: "Rizgi"
+      orcid: "https://orcid.org/0000-0002-0442-7058"
+  year: 2026
+  journal: "engrXiv (preprint)"
+  status: preprint
+  doi: "10.31224/8878"
+  url: "https://doi.org/10.31224/8878"
