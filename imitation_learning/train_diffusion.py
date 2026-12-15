@@ -16,7 +16,7 @@ rarely as ACT does, the padded end of an episode masked out of the loss, and an 
 of the weights as in the original Diffusion Policy (`diffusers.training_utils.EMAModel`, power 0.75, at most
 0.9999), which is what the saved checkpoint holds. What still differs from the original: batch 16 against 64
 (6 GB), 128 px images cropped to 112, two cameras, ImageNet-pretrained ResNet18 with BatchNorm, and the 200 or 400
-demonstrations of the study. Version 1 (git history: `ba637f0`) was trained without the learning-rate schedule and
+demonstrations of the study. Version 1 was trained without the learning-rate schedule and
 without the weight average, with mean/std normalization without clipping, horizon 16 and DDIM with 10 steps; the
 paper does not use it, and its checkpoints are not released. The U-Net widths are 256/512/1024 (`--unet-width 256`, 89M parameters at horizon 16): LeRobot's 512/1024/2048
 trains in 6 GB without the weight average (5.24 GiB peak at batch 16), but with
