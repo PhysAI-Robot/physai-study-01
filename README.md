@@ -5,6 +5,8 @@ randomized SO-101 and ViperX 300 S pick-and-place, and how much of a policy's lo
 renderer's. It holds the scripted experts, the camera-only visual servo, the ACT, Diffusion Policy and SmolVLA training and
 evaluation code, the probes and the checks, and the manifests. Nothing else: checkpoints and data are on Hugging Face.
 
+Paper: Aulia Khilmi Rizgi, "How Much of a Simulator Gap Is Visual? A Physics-by-Renderer Factorial for Learned Pick-and-Place Policies", engrXiv preprint, 2026. https://doi.org/10.31224/8878
+
 The Isaac Sim numbers of the study were all scored on one stack, Isaac Sim 6.2.0.0.
 
 | Part | Where |
